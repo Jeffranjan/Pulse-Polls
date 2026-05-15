@@ -1,0 +1,43 @@
+{
+  "name": "polling-feedback-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-grade full-stack polling and feedback platform",
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter client dev\" \"pnpm --filter server dev\" --names \"CLIENT,SERVER\" --prefix-colors \"cyan,magenta\"",
+    "dev:client": "pnpm --filter client dev",
+    "dev:server": "pnpm --filter server dev",
+    "build": "pnpm --filter client build && pnpm --filter server build",
+    "build:client": "pnpm --filter client build",
+    "build:server": "pnpm --filter server build",
+    "lint": "pnpm --filter client lint && pnpm --filter server lint",
+    "lint:fix": "pnpm --filter client lint:fix && pnpm --filter server lint:fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "typecheck": "pnpm --filter client typecheck && pnpm --filter server typecheck",
+    "prepare": "husky"
+  },
+  "workspaces": [
+    "client",
+    "server",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "concurrently": "^9.1.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.11",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "pnpm": {
+    "overrides": {
+      "esbuild": "0.25.0"
+    }
+  }
+}
